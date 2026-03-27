@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneha's Extraordinary 23rd</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --rose: #ffafbd;
+            --dark: #2d3436;
+            --cream: #fffaf0;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Progress Header */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 8px;
+            background: #eee;
+            z-index: 1000;
+        }
+        #fill { height: 100%; width: 10%; background: linear-gradient(to right, var(--rose), var(--gold)); transition: 0.5s; }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin-top: 50px;
+            padding-bottom: 100px;
+        }
+
+        /* Tab System */
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        /* Aesthetics */
+        h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold); }
+        .cursive { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--rose); }
+        
+        .btn-next {
+            background: var(--dark);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .btn-next:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .btn-next:disabled { background: #ccc; cursor: not-allowed; }
+
+        .photo-frame {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 10px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Elements */
+        .cake { font-size: 100px; cursor: pointer; display: block; }
+        .gift { font-size: 80px; cursor: pointer; display: inline-block; transition: 0.3s; }
+        .gift:hover { transform: scale(1.2) rotate(5deg); }
+        
+        #game-canvas {
+            border: 2px dashed var(--rose);
+            border-radius: 20px;
+            margin: 20px 0;
+            background: #fff9fa;
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar"><div id="fill"></div></div>
+
+    <div class="container">
+        
+        <!-- LEVEL 1: THE WISH -->
+        <div class="tab-content active" id="t1">
+            <p class="cursive">Level 1: The Awakening</p>
+            <h1>Happy 23rd Birthday, Sneha!</h1>
+            <p>Today is no ordinary day. It’s the day our family got 1st child.
+            I've hidden a series of surprises just for you.<br><br>
+
+Shall we begin?</p>
+            <button class="btn-next" onclick="nextTab(2)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 2: THE GIFTS -->
+        <div class="tab-content" id="t2">
+            <p class="cursive">Level 2: Unbox the Joy</p>
+            <h2>Tap the magical boxes to find your vibe!</h2>
+            <div class="gift" onclick="this.innerHTML='💎'; checkGifts()">🎁</div>
+            <div class="gift" onclick="this.innerHTML='🌸'; checkGifts()">🎁</div>
+            <div class="gift" onclick="this.innerHTML='✈️'; checkGifts()">🎁</div>
+            <p id="gift-msg">Find all 3 icons to proceed!</p>
+            <button class="btn-next" id="btn2" disabled onclick="nextTab(3)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 3: THE CAKE -->
+        <div class="tab-content" id="t3">
+            <p class="cursive">Level 3: Sweetness Overload</p>
+            <h2>A 23-Layer Virtual Cake</h2>
+            <div class="cake" id="main-cake" onclick="blowCandle()">🎂</div>
+            <p id="cake-instruction">Click the cake to light the candles!</p>
+            <button class="btn-next" id="btn3" disabled onclick="nextTab(4)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 4: BLOW CANDLES -->
+        <div class="tab-content" id="t4">
+            <p class="cursive">Level 4: Make a Wish</p>
+            <h2>Blow the candles!</h2>
+            <p>Close your eyes, think of your biggest dream...</p>
+            <div class="cake" onclick="extinguish()">🕯️✨</div>
+            <button class="btn-next" id="btn4" disabled onclick="nextTab(5)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 5: THE SISTER QUIZ -->
+        <div class="tab-content" id="t5">
+            <p class="cursive">Level 5: The Bond Test</p>
+            <h2>Who is Sneha's favorite sibling? (Be honest!)</h2>
+            <button class="btn-next" style="background:var(--rose)" onclick="alert('Correct! Obviously me!'); document.getElementById('btn5').disabled=false;">A) The one who made this site</button>
+            <button class="btn-next" style="background:var(--rose)" onclick="alert('Wrong! Try again ,i know you lov me more😜')">B) Someone else</button>
+            <br>
+            <button class="btn-next" id="btn5" disabled onclick="nextTab(6)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 6: CHILDHOOD MEMORY -->
+        <div class="tab-content" id="t6">
+            <p class="cursive">Level 6: Little Sneha</p>
+            <img src="ch.jpeg" alt="Add childhood photo here">
+             <img src="ca.jpeg" alt="Add childhood photo here">
+            <p>From pigtails to proffessional CA. You have always gave your best!!</p>
+            <button class="btn-next" onclick="nextTab(7)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 7: THE STYLE QUEEN -->
+        <div class="tab-content" id="t7">
+            <p class="cursive">Level 7:gorgeous</p>
+            <img src="sty.jpeg" class="photo-frame" alt="Add stylish photo here">
+            <p>Nobody carries grace quite like you do, Sneha.</p>
+            <button class="btn-next" onclick="nextTab(8)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 8: MINI GAME -->
+        <div class="tab-content" id="t8">
+            <p class="cursive">Level 8: Pop the Balloons</p>
+            <p>Pop 5 balloons to unlock the next photo!</p>
+            <div id="game-canvas" onclick="pop(event)"></div>
+            <h3 id="score">Score: 0</h3>
+            <button class="btn-next" id="btn8" disabled onclick="nextTab(9)">UNLOCK NEXT</button>
+        </div>
+
+        <!-- LEVEL 9: THE BESTIE VIBE -->
+        <div class="tab-content" id="t9">
+            <p class="cursive">Level 9: More Than a Sister</p>
+            <img src="bea.jpeg" class="photo-frame" alt="Add bestie photo here">
+            <p>Thank you for being my mentor, my protector,and teaching me good things.</p>
+            <button class="btn-next" onclick="nextTab(10)">FINAL SURPRISE</button>
+        </div>
+
+        <!-- LEVEL 10: THE GRAND FINALE -->
+        <div class="tab-content" id="t10">
+            <h1 style="font-size: 5rem;">🎉 23 🎉</h1>
+            <p class="cursive">You've unlocked the full surprise!</p>
+            <img src="fin.jpeg" class="photo-frame" alt="Add main birthday photo here">
+            <div style="background: white; padding: 20px; border-radius: 20px; margin-top: 20px;">
+                <p>"To my elder sister Sneha:I've hidden a series of surprises just for you.
+
+Shall we begin? "</p>
+            </div>
+            <button class="btn-next" onclick="location.reload()">REPLAY THE MAGIC</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentTab = 1;
+        let giftsFound = 0;
+        let score = 0;
+
+        function nextTab(id) {
+            document.getElementById('t' + (id-1)).classList.remove('active');
+            document.getElementById('t' + id).classList.add('active');
+            document.getElementById('fill').style.width = (id * 10) + '%';
+            window.scrollTo(0,0);
+            if(id === 8) startBalloons();
+        }
+
+        function checkGifts() {
+            giftsFound++;
+            if(giftsFound >= 3) {
+                document.getElementById('btn2').disabled = false;
+                document.getElementById('gift-msg').innerText = "All gifts found! Proceed!";
+            }
+        }
+
+        function blowCandle() {
+            document.getElementById('main-cake').innerText = "🎂🔥";
+            document.getElementById('cake-instruction').innerText = "Candles lit! Now go to the next page to blow them out!";
+            document.getElementById('btn3').disabled = false;
+        }
+
+        function extinguish() {
+            alert("POOF! Your wish is sent to the universe!");
+            document.getElementById('btn4').disabled = false;
+        }
+
+        // Mini Game
+        function startBalloons() {
+            const canvas = document.getElementById('game-canvas');
+            setInterval(() => {
+                const b = document.createElement('div');
+                b.innerText = "🎈";
+                b.style.position = 'absolute';
+                b.style.left = Math.random() * 90 + '%';
+                b.style.top = '200px';
+                b.style.fontSize = '30px';
+                b.style.transition = '3s linear';
+                b.className = 'bal';
+                canvas.appendChild(b);
+                setTimeout(() => { b.style.top = '-50px'; }, 100);
+                setTimeout(() => { b.remove(); }, 3100);
+            }, 1000);
+        }
+
+        function pop(e) {
+            if(e.target.className === 'bal') {
+                e.target.remove();
+                score++;
+                document.getElementById('score').innerText = "Score: " + score;
+                if(score >= 5) document.getElementById('btn8').disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
